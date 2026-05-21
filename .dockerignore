@@ -1,0 +1,14 @@
+node_modules
+dist
+server/node_modules
+server/dist
+server/prisma/*.db
+server/prisma/*.db-journal
+.git
+.gitignore
+.DS_Store
+.cursor
+*.md
+.env
+.env.*
+npm-debug.log*

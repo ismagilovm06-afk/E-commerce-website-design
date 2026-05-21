@@ -1,0 +1,21 @@
+services:
+  api:
+    build: ./server
+    environment:
+      DATABASE_URL: file:/app/data/prod.db
+      JWT_SECRET: ${JWT_SECRET:-docker-dev-jwt-change-me}
+      PORT: "4000"
+    volumes:
+      - shop-sqlite:/app/data
+    restart: unless-stopped
+
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  shop-sqlite:

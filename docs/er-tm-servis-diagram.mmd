@@ -1,0 +1,83 @@
+---
+title: ER-диаграмма базы данных «ТМ-сервис»
+config:
+  theme: neutral
+---
+%% Экспорт: npx @mermaid-js/mermaid-cli -i docs/er-tm-servis-diagram.mmd -o docs/er-tm-servis-er.png -b white
+
+erDiagram
+  tm_service_categories ||--o{ tm_service_products : contains
+  tm_service_suppliers ||--o{ tm_service_products : supplies
+  tm_service_users ||--o{ tm_service_orders : places
+  tm_service_users ||--o{ tm_service_product_reviews : writes
+  tm_service_products ||--o{ tm_service_product_reviews : about
+  tm_service_orders ||--o{ tm_service_product_reviews : linked
+
+  tm_service_categories {
+    int id PK
+    varchar name
+    text description
+  }
+
+  tm_service_suppliers {
+    int id PK
+    varchar country
+    varchar city
+    varchar region
+    varchar company_name
+    text contact_notes
+    text local_notes
+  }
+
+  tm_service_products {
+    int id PK
+    int category_id FK
+    int supplier_id FK
+    varchar product_name
+    int stock
+    decimal price
+    text description
+    varchar image_url
+    decimal rating_avg
+    text highlights
+    timestamp created_at
+  }
+
+  tm_service_users {
+    int id PK
+    varchar first_name
+    varchar last_name
+    varchar email
+    varchar password_hash
+    varchar phone
+    varchar role
+    tinyint newsletter
+    timestamp created_at
+  }
+
+  tm_service_orders {
+    int id PK
+    int user_id FK
+    varchar customer_name
+    varchar customer_email
+    varchar phone
+    varchar address
+    text comment
+    text order_lines_json
+    decimal total_cost
+    varchar status
+    tinyint email_notification_sent
+    timestamp order_date
+    timestamp created_at
+  }
+
+  tm_service_product_reviews {
+    int id PK
+    int order_id FK
+    int user_id FK
+    int product_id FK
+    int overall_rating
+    text comment
+    int photos_count
+    timestamp created_at
+  }

@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  phone        String
+  isAdmin      Boolean  @default(false)
+  newsletter   Boolean  @default(false)
+  agreedTerms  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model Product {
+  id          String @id
+  name        String
+  price       Int
+  category    String
+  description String
+  imageUrl    String
+  stock       Int
+}
+
+model Order {
+  id                    String      @id @default(cuid())
+  createdAt             DateTime    @default(now())
+  customerName          String
+  customerEmail         String
+  phone                 String
+  address               String
+  comment               String?
+  total                 Int
+  emailNotificationSent Boolean     @default(false)
+  accountEmail          String?
+  /** Одноразовый ключ из ответа POST /api/orders — для PATCH флага письма без JWT */
+  clientUpdateToken     String?     @unique
+  lines                 OrderLine[]
+}
+
+model OrderLine {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  name      String
+  quantity  Int
+  unitPrice Int
+}
