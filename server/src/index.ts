@@ -21,8 +21,18 @@ import { randomUUID } from 'node:crypto';
 const prisma = new PrismaClient();
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
+const isProd = process.env.NODE_ENV === 'production';
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-only-secret-change-in-production';
 
+if (
+  isProd &&
+  (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'dev-only-secret-change-in-production')
+) {
+  console.error('В production задайте JWT_SECRET в .env.prod (openssl rand -hex 32)');
+  process.exit(1);
+}
+
+app.set('trust proxy', 1);
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json({ limit: '12mb' }));
 

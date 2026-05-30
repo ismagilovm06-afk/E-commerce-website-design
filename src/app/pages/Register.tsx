@@ -158,6 +158,7 @@ export default function Register() {
                   id={`${baseId}-fn`}
                   type="text"
                   autoComplete="given-name"
+                  maxLength={25}
                   value={firstName}
                   onChange={(e) => {
                     setFirstName(e.target.value);
@@ -185,6 +186,7 @@ export default function Register() {
                   id={`${baseId}-ln`}
                   type="text"
                   autoComplete="family-name"
+                  maxLength={25}
                   value={lastName}
                   onChange={(e) => {
                     setLastName(e.target.value);
@@ -214,6 +216,7 @@ export default function Register() {
                 id={`${baseId}-email`}
                 type="email"
                 autoComplete="email"
+                maxLength={254}
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
@@ -240,6 +243,7 @@ export default function Register() {
                 id={`${baseId}-phone`}
                 type="tel"
                 autoComplete="tel"
+                maxLength={16}
                 value={phone}
                 onChange={(e) => {
                   setPhone(e.target.value);
@@ -297,6 +301,7 @@ export default function Register() {
                   id={`${baseId}-pw`}
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="new-password"
+                  maxLength={35}
                   value={password}
                   onChange={(e) => {
                     setPassword(e.target.value);
@@ -351,6 +356,7 @@ export default function Register() {
                   id={`${baseId}-pw2`}
                   type={showConfirm ? 'text' : 'password'}
                   autoComplete="new-password"
+                  maxLength={35}
                   value={confirmPassword}
                   onChange={(e) => {
                     setConfirmPassword(e.target.value);

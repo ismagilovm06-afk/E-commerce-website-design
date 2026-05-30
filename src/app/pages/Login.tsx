@@ -83,6 +83,7 @@ export default function Login() {
             type="email"
             autoComplete="email"
             inputMode="email"
+            maxLength={254}
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
@@ -111,6 +112,7 @@ export default function Login() {
               id={passwordId}
               type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
+              maxLength={35}
               value={password}
               onChange={(e) => {
                 setPassword(e.target.value);

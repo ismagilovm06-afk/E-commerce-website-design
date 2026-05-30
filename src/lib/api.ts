@@ -6,6 +6,7 @@ import type {
   CreateOrderResponse,
   OrderClientPatch,
 } from '../types/shop';
+import { isStaticHost, staticShop } from './staticShop';
 
 const API_BASE = import.meta.env.VITE_API_URL ?? '';
 
@@ -49,9 +50,10 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 export const shopApi = {
-  health: () => request<{ ok: boolean }>('/api/health'),
+  health: () => (isStaticHost() ? staticShop.health() : request<{ ok: boolean }>('/api/health')),
 
-  listProducts: () => request<Product[]>('/api/products'),
+  listProducts: () =>
+    isStaticHost() ? staticShop.listProducts() : request<Product[]>('/api/products'),
 
   register: (body: {
     email: string;
@@ -61,47 +63,76 @@ export const shopApi = {
     phone: string;
     newsletter: boolean;
     agreeTerms: boolean;
-  }) => request<{ token: string; user: User }>('/api/auth/register', { method: 'POST', body: JSON.stringify(body) }),
+  }) =>
+    isStaticHost()
+      ? staticShop.register(body)
+      : request<{ token: string; user: User }>('/api/auth/register', {
+          method: 'POST',
+          body: JSON.stringify(body),
+        }),
 
   login: (body: { email: string; password: string }) =>
-    request<{ token: string; user: User }>('/api/auth/login', { method: 'POST', body: JSON.stringify(body) }),
+    isStaticHost()
+      ? staticShop.login(body)
+      : request<{ token: string; user: User }>('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify(body),
+        }),
 
-  me: () => request<{ user: User }>('/api/auth/me'),
+  me: () => (isStaticHost() ? staticShop.me() : request<{ user: User }>('/api/auth/me')),
 
   patchProfile: (body: Partial<Pick<User, 'firstName' | 'lastName' | 'phone' | 'newsletter'>>) =>
-    request<{ user: User }>('/api/auth/me', { method: 'PATCH', body: JSON.stringify(body) }),
+    isStaticHost()
+      ? staticShop.patchProfile(body)
+      : request<{ user: User }>('/api/auth/me', { method: 'PATCH', body: JSON.stringify(body) }),
 
   createOrder: (body: CreateOrderBody) =>
-    request<CreateOrderResponse>('/api/orders', { method: 'POST', body: JSON.stringify(body) }),
+    isStaticHost()
+      ? staticShop.createOrder(body)
+      : request<CreateOrderResponse>('/api/orders', { method: 'POST', body: JSON.stringify(body) }),
 
   patchOrderNotification: (orderId: string, token: string, emailNotificationSent: boolean) =>
-    request<ShopOrder>(`/api/orders/${encodeURIComponent(orderId)}/notification`, {
-      method: 'PATCH',
-      body: JSON.stringify({ token, emailNotificationSent }),
-    }),
+    isStaticHost()
+      ? staticShop.patchOrderNotification(orderId, token, emailNotificationSent)
+      : request<ShopOrder>(`/api/orders/${encodeURIComponent(orderId)}/notification`, {
+          method: 'PATCH',
+          body: JSON.stringify({ token, emailNotificationSent }),
+        }),
 
   patchOrder: (orderId: string, body: OrderClientPatch) =>
-    request<ShopOrder>(`/api/orders/${encodeURIComponent(orderId)}`, {
-      method: 'PATCH',
-      body: JSON.stringify(body),
-    }),
+    isStaticHost()
+      ? staticShop.patchOrder(orderId, body)
+      : request<ShopOrder>(`/api/orders/${encodeURIComponent(orderId)}`, {
+          method: 'PATCH',
+          body: JSON.stringify(body),
+        }),
 
-  listOrdersAdmin: () => request<ShopOrder[]>('/api/orders'),
+  listOrdersAdmin: () =>
+    isStaticHost() ? staticShop.listOrdersAdmin() : request<ShopOrder[]>('/api/orders'),
 
-  listOrdersMine: () => request<ShopOrder[]>('/api/orders/my'),
+  listOrdersMine: () =>
+    isStaticHost() ? staticShop.listOrdersMine() : request<ShopOrder[]>('/api/orders/my'),
 
   createProduct: (body: Omit<Product, 'id'>) =>
-    request<Product>('/api/products', { method: 'POST', body: JSON.stringify(body) }),
+    isStaticHost()
+      ? staticShop.createProduct(body)
+      : request<Product>('/api/products', { method: 'POST', body: JSON.stringify(body) }),
 
   updateProduct: (id: string, body: Partial<Omit<Product, 'id'>>) =>
-    request<Product>(`/api/products/${encodeURIComponent(id)}`, {
-      method: 'PATCH',
-      body: JSON.stringify(body),
-    }),
+    isStaticHost()
+      ? staticShop.updateProduct(id, body)
+      : request<Product>(`/api/products/${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          body: JSON.stringify(body),
+        }),
 
   deleteProduct: (id: string) =>
-    request<void>(`/api/products/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+    isStaticHost()
+      ? staticShop.deleteProduct(id)
+      : request<void>(`/api/products/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
   deleteOrder: (id: string) =>
-    request<void>(`/api/orders/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+    isStaticHost()
+      ? staticShop.deleteOrder(id)
+      : request<void>(`/api/orders/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 };

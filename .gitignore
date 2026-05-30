@@ -1,0 +1,12 @@
+node_modules/
+dist/
+server/node_modules/
+server/dist/
+server/prisma/*.db
+server/prisma/*.db-journal
+.env
+.env.local
+.env.prod
+*.tar.gz
+.DS_Store
+npm-debug.log*

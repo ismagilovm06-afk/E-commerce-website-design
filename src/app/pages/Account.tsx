@@ -285,6 +285,7 @@ function AccountOrderList({
                                   <label className="block text-[11px] font-medium text-gray-500 mb-1">Имя</label>
                                   <input
                                     type="text"
+                                    maxLength={51}
                                     value={draft.customerName}
                                     onChange={(e) => setDraft((d) => (d ? { ...d, customerName: e.target.value } : d))}
                                     className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:ring-2 focus:ring-[var(--orange)]/25 focus:border-[var(--orange)]/40 focus:outline-none"
@@ -294,6 +295,7 @@ function AccountOrderList({
                                   <label className="block text-[11px] font-medium text-gray-500 mb-1">Email</label>
                                   <input
                                     type="email"
+                                    maxLength={254}
                                     value={draft.customerEmail}
                                     onChange={(e) =>
                                       setDraft((d) => (d ? { ...d, customerEmail: e.target.value } : d))
@@ -308,6 +310,7 @@ function AccountOrderList({
                                   </label>
                                   <input
                                     type="tel"
+                                    maxLength={16}
                                     value={draft.phone}
                                     onChange={(e) => setDraft((d) => (d ? { ...d, phone: e.target.value } : d))}
                                     className="w-full px-3 py-2 rounded-lg border border-gray-200 text-sm focus:ring-2 focus:ring-[var(--orange)]/25 focus:border-[var(--orange)]/40 focus:outline-none"
@@ -913,6 +916,7 @@ export default function Account() {
                     </div>
                     <input
                       type="email"
+                      maxLength={254}
                       value={user.email}
                       disabled
                       className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-white text-gray-600 cursor-not-allowed font-mono text-sm"
@@ -930,6 +934,7 @@ export default function Account() {
                         <label className="block text-xs font-medium text-gray-500 mb-1.5">Имя</label>
                         <input
                           type="text"
+                          maxLength={25}
                           value={firstName}
                           onChange={(e) => {
                             setFirstName(e.target.value);
@@ -952,6 +957,7 @@ export default function Account() {
                         <label className="block text-xs font-medium text-gray-500 mb-1.5">Фамилия</label>
                         <input
                           type="text"
+                          maxLength={25}
                           value={lastName}
                           onChange={(e) => {
                             setLastName(e.target.value);
@@ -978,6 +984,7 @@ export default function Account() {
                       </label>
                       <input
                         type="tel"
+                        maxLength={16}
                         value={phone}
                         onChange={(e) => {
                           setPhone(e.target.value);

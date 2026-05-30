@@ -16,7 +16,10 @@ function figmaAssetResolver() {
   }
 }
 
+const base = process.env.VITE_BASE_PATH || '/';
+
 export default defineConfig({
+  base,
   server: {
     proxy: {
       '/api': {

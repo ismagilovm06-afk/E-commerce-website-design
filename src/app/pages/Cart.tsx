@@ -441,6 +441,7 @@ export default function Cart() {
                     <label className="block text-xs font-medium text-gray-600 mb-1.5">Имя и фамилия</label>
                     <input
                       type="text"
+                      maxLength={51}
                       value={orderForm.name}
                       onChange={(e) => {
                         setOrderForm({ ...orderForm, name: e.target.value });
@@ -463,6 +464,7 @@ export default function Cart() {
                     <label className="block text-xs font-medium text-gray-600 mb-1.5">Email</label>
                     <input
                       type="email"
+                      maxLength={254}
                       value={orderForm.email}
                       onChange={(e) => {
                         setOrderForm({ ...orderForm, email: e.target.value });
@@ -485,6 +487,7 @@ export default function Cart() {
                     <label className="block text-xs font-medium text-gray-600 mb-1.5">Телефон</label>
                     <input
                       type="tel"
+                      maxLength={16}
                       value={orderForm.phone}
                       onChange={(e) => {
                         setOrderForm({ ...orderForm, phone: e.target.value });

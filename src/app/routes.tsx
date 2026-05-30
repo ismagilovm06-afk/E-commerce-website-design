@@ -10,20 +10,25 @@ import Admin from './pages/Admin';
 import ProductPage from './pages/ProductPage';
 import Account from './pages/Account';
 
-export const router = createBrowserRouter([
-  {
-    path: '/',
-    Component: Layout,
-    children: [
-      { index: true, Component: Home },
-      { path: 'product/:productId', Component: ProductPage },
-      { path: 'catalog/:category', Component: Catalog },
-      { path: 'cart', Component: Cart },
-      { path: 'account', Component: Account },
-      { path: 'login', Component: Login },
-      { path: 'register', Component: Register },
-      { path: 'about', Component: About },
-      { path: 'admin', Component: Admin },
-    ],
-  },
-]);
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
+
+export const router = createBrowserRouter(
+  [
+    {
+      path: '/',
+      Component: Layout,
+      children: [
+        { index: true, Component: Home },
+        { path: 'product/:productId', Component: ProductPage },
+        { path: 'catalog/:category', Component: Catalog },
+        { path: 'cart', Component: Cart },
+        { path: 'account', Component: Account },
+        { path: 'login', Component: Login },
+        { path: 'register', Component: Register },
+        { path: 'about', Component: About },
+        { path: 'admin', Component: Admin },
+      ],
+    },
+  ],
+  { basename }
+);

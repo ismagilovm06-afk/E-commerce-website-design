@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { publicUrl } from '../../lib/publicUrl';
 
 export default function About() {
   return (
@@ -55,7 +56,7 @@ export default function About() {
             className="rounded-2xl overflow-hidden shadow-xl"
           >
             <img
-              src="/images/o-nas-istoriya.png"
+              src={publicUrl('/images/o-nas-istoriya.png')}
               alt="Руководство компании в офисе"
               className="w-full h-[400px] object-cover object-[center_25%]"
             />

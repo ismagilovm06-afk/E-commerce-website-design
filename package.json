@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
+    "build:pages": "VITE_GH_PAGES=true VITE_BASE_PATH=/E-commerce-website-design/ vite build && cp dist/index.html dist/404.html",
     "dev": "vite",
     "dev:api": "npm run dev --prefix server",
     "generate:images": "node scripts/generate-tovar-jpegs.mjs",
